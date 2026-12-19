@@ -1,0 +1,19 @@
+# Hanin svijet
+
+Crtići i slike koje stvara Hana. Stranica: https://sbatinac.github.io/hanin-svijet/
+
+## Dodavanje filmova i slika
+1. Ubaci film u Drive mapu **filmovi**, a sliku u mapu **slike**.
+2. Osvježi stranicu. Najnovije je uvijek prvo.
+
+- Naziv datoteke je naslov na stranici: `Mačka i oblak.mp4` postaje "Mačka i oblak".
+- Podmape postaju kartice na stranici (npr. mapa `Životinje` u mapi `slike`).
+- Novi film Google obrađuje neko vrijeme prije nego se može pustiti.
+
+## Postavke
+U `index.html`, dio `POSTAVKE`:
+- `FOLDERS`: ID-jevi dviju Drive mapa (dio poveznice iza `/folders/`). Mape moraju biti dijeljene kao **Svi koji imaju vezu, Čitatelj**.
+- `DRIVE_KEY`: isti Google API ključ kao na ostalim stranicama, vrijedi za `sbatinac.github.io`.
+
+## Privatnost
+Stranica ima `noindex`, pa je tražilice ne bi trebale prikazivati. Svatko s poveznicom može vidjeti sve što je u mapama, zato u njih ne stavljaj fotografije djeteta, adresu ni ime škole.
