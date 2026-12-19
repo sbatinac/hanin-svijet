@@ -3,11 +3,11 @@
 Crtići i slike koje stvara Hana. Stranica: https://sbatinac.github.io/hanin-svijet/
 
 ## Dodavanje filmova i slika
-1. Ubaci film u Drive mapu **filmovi**, a sliku u mapu **slike**.
+1. Ubaci film u Drive mapu **Video**, a sliku u mapu **Slike** (Hanin Google račun).
 2. Osvježi stranicu. Najnovije je uvijek prvo.
 
 - Naziv datoteke je naslov na stranici: `Mačka i oblak.mp4` postaje "Mačka i oblak".
-- Podmape postaju kartice na stranici (npr. mapa `Životinje` u mapi `slike`).
+- Podmape postaju kartice na stranici (npr. mapa `Životinje` u mapi `Slike`).
 - Novi film Google obrađuje neko vrijeme prije nego se može pustiti.
 
 ## Postavke
