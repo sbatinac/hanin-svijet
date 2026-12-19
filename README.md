@@ -13,6 +13,9 @@ Crtići i slike koje stvara Hana. Stranica: https://sbatinac.github.io/hanin-svi
 ## Lutke na pozornici
 Slike lutaka su u mapi `img/`. Ako zamijeniš datoteku istim nazivom i omjerom (prozirna pozadina), mijenja se i na pozornici.
 
+## Glazba
+`glazba.mp3` je vlastita melodija skladana za ovu stranicu. Svira samo ako posjetitelj to odabere.
+
 ## Postavke
 U `index.html`, dio `POSTAVKE`:
 - `FOLDERS`: ID-jevi dviju Drive mapa (dio poveznice iza `/folders/`). Mape moraju biti dijeljene kao **Svi koji imaju vezu, Čitatelj**.
