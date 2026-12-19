@@ -138,6 +138,13 @@ h1 button{all:unset;cursor:pointer;display:inline-block;touch-action:manipulatio
 .ticket img{width:100%;height:100%;object-fit:cover;display:block}
 .ticket span:last-child{display:block;margin-top:10px;font:700 1.14rem/1.25 var(--puff);overflow-wrap:anywhere}
 
+/* Lajkovi */
+.like{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:0;border-radius:99px;background:var(--cream);box-shadow:inset 0 0 0 3px var(--gold);font:700 1.1rem var(--puff);color:var(--ink);font-variant-numeric:tabular-nums}
+.like svg{width:26px;height:26px;fill:#fff;stroke:#C2185B;stroke-width:2.4}
+.like[aria-pressed=true] svg{fill:#E0234E;stroke:#A0103A}
+#fLike{text-align:center;margin-top:14px}
+.tk{display:flex;flex-direction:column;align-items:center;gap:10px}.tk .ticket{width:100%;flex:1}
+
 /* Slike na špagi */
 #slike{padding:0 0 110px;background:var(--butter);overflow:hidden}
 .line{--g:34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:54px var(--g);align-items:start}
@@ -156,6 +163,22 @@ div.paper{cursor:default}
 .msg{text-align:center;margin-top:38px;font-size:1.2rem}
 .more{display:flex;justify-content:center;margin-top:54px}
 [hidden]{display:none!important}
+
+/* Poruke */
+#poruke{background:var(--rose);padding-bottom:100px}
+.guest{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:40px;align-items:start}
+#pForm{background:#fff;padding:22px;border-radius:18px;box-shadow:0 10px 22px rgba(90,20,40,.22);display:grid;gap:12px}
+#pForm label{display:grid;gap:5px}
+#pForm input,#pForm textarea{font:inherit;color:inherit;width:100%;padding:12px 14px;border:2px solid #C98A4B;border-radius:12px;background:#FFFAEE}
+#pForm textarea{min-height:120px;resize:vertical}
+#pForm small{font-size:.94rem;line-height:1.4}
+#pForm .btn{justify-content:center}
+.hp{position:absolute;left:-9999px}
+#notes{columns:2 220px;column-gap:20px}
+.note{break-inside:avoid;margin-bottom:20px;padding:18px 18px 14px;background:var(--butter);box-shadow:0 6px 12px rgba(90,20,40,.2);transform:rotate(var(--r));overflow-wrap:anywhere}
+.note:nth-child(3n+2){background:#fff}.note:nth-child(3n){background:#FFDDEB}
+.note b{display:block;margin-top:8px;font-family:var(--puff);color:#A3124D}
+@media(max-width:760px){.guest{grid-template-columns:1fr}}
 
 footer{position:relative;background:linear-gradient(rgba(50,0,6,.5),transparent 40%),var(--velvet);color:var(--cream);text-align:center;padding:74px 20px 60px}
 footer::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:linear-gradient(#F3CF6B,#A97718 6px,transparent 6px),var(--fringe)}
@@ -228,6 +251,7 @@ dialog :focus-visible{outline-color:#fff}
     <div class="tabs" id="fTabs"></div>
     <div class="stage" id="stage"></div>
     <p class="ftitle" id="fTitle" hidden></p>
+    <div id="fLike"></div>
     <div class="tickets" id="tickets"></div>
   </div>
 </section>
@@ -241,6 +265,23 @@ dialog :focus-visible{outline-color:#fff}
     <div class="more"><button class="btn p" id="sMore" hidden>Pokaži još slika</button></div>
   </div>
 </section>
+
+<section id="poruke" hidden>
+  <div class="wrap">
+    <div class="head"><div class="sign carve"><h2>Poruke za Hanu</h2></div></div>
+    <div class="guest">
+      <form id="pForm">
+        <label>Tvoje ime<input name="ime" maxlength="30" required autocomplete="off"></label>
+        <label>Poruka<textarea name="tekst" maxlength="240" required></textarea></label>
+        <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <small>Napiši samo ime, bez prezimena, adrese i telefona. Hanini roditelji pročitaju poruku prije objave.</small>
+        <button class="btn p">Pošalji poruku</button>
+        <p id="pStat" role="status" hidden></p>
+      </form>
+      <div id="notes"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer><p>Sve crtiće i slike stvorila je Hana.</p><a class="btn" id="again" href="#vrh">Natrag u kazalište</a></footer>
@@ -249,7 +290,7 @@ dialog :focus-visible{outline-color:#fff}
   <div id="dBody" style="display:contents"></div>
   <div class="bar">
     <button class="rnd" id="prev" aria-label="Prethodno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
-    <b id="dCap"></b>
+    <b id="dCap"></b><span id="dLike" style="display:contents"></span>
     <button class="rnd" id="next" aria-label="Sljedeće"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button>
   </div></div>
   <button class="rnd x" id="close" aria-label="Zatvori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -262,6 +303,7 @@ const FOLDERS = {
   filmovi: '1sQOJ6smYzY-nTLdVP3jQV5YoOMv80x2E', // mapa Video
   slike:   '1ZJmmhD-B-MLZ5PD9zX6GsjiJzJ70W5Zx'  // mapa Slike
 };
+const ENDPOINT = ''; // Apps Script web-aplikacija za lajkove i poruke (završava na /exec); prazno = isključeno
 const PAGE = 24; // slika po učitavanju
 
 const $ = s => document.querySelector(s);
@@ -394,13 +436,15 @@ async function listDrive(id) {
 }
 // podmape postaju kartice (tabovi), najnovije je prvo
 async function load(id, kind) {
+  // filmovi idu redom po nazivu (1, 2, 3...), slike od najnovije
+  const order = (a, b) => kind === 'video/' ? a.name.localeCompare(b.name, 'hr', { numeric: true }) : b.createdTime.localeCompare(a.createdTime);
   if (!DRIVE_KEY || !id) return [];
   const ok = f => f.mimeType.startsWith(kind), list = async i => { const a = await listDrive(i); if (kind === 'video/') a.forEach(f => { if (ok(f)) f.cover = a.find(g => g.mimeType.startsWith('image/') && base(g.name) === base(f.name))?.id; }); return a; };
   const root = await list(id);
   const subs = await Promise.all(root.filter(f => f.mimeType === FMIME).sort((a, b) => a.name.localeCompare(b.name, 'hr'))
-    .map(async f => ({ name: f.name, files: (await list(f.id)).filter(ok) })));
+    .map(async f => ({ name: f.name, files: (await list(f.id)).filter(ok).sort(order) })));
   const full = subs.filter(s => s.files.length);
-  const all = root.filter(ok).concat(...full.map(s => s.files)).sort((a, b) => b.createdTime.localeCompare(a.createdTime));
+  const all = root.filter(ok).concat(...full.map(s => s.files)).sort(order);
   return full.length ? [{ name: 'Sve', files: all }, ...full] : all.length ? [{ name: 'Sve', files: all }] : [];
 }
 function tabs(box, groups, show) {
@@ -458,8 +502,8 @@ function films(files) {
   const st = $('#stage'), f = files[0];
   const b = el('button', { className: 'scr', onclick: e => open(files, 0, 'video', e) }, cover(f, 1280)); b.setAttribute('aria-label', 'Pusti film: ' + nice(f.name));
   st.innerHTML = CUR + `<svg class="play" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="${Y}" stroke="${I}" stroke-width="7"/><path d="M40 30l32 20-32 20z" fill="${I}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/></svg>`;
-  st.prepend(b); st.classList.toggle('tall', upright(f)); $('#fTitle').textContent = nice(f.name); $('#fTitle').hidden = false;
-  $('#tickets').replaceChildren(...files.slice(1).map((f, i) => el('button', { className: 'ticket' + (upright(f) ? ' tall' : ''), onclick: e => open(files, i + 1, 'video', e) }, el('span', { className: 'im' }, cover(f, 640)), el('span', { textContent: nice(f.name) }))));
+  st.prepend(b); st.classList.toggle('tall', upright(f)); $('#fTitle').textContent = nice(f.name); $('#fTitle').hidden = false; $('#fLike').replaceChildren(likeBtn(f));
+  $('#tickets').replaceChildren(...files.slice(1).map((f, i) => el('div', { className: 'tk' }, el('button', { className: 'ticket' + (upright(f) ? ' tall' : ''), onclick: e => open(files, i + 1, 'video', e) }, el('span', { className: 'im' }, cover(f, 640)), el('span', { textContent: nice(f.name) })), likeBtn(f))));
 }
 function noFilms(a, b) { $('#stage').innerHTML = `<div class="soon"><b>${a}</b><span>${b}</span></div>` + CUR; }
 
@@ -486,6 +530,41 @@ load(FOLDERS.filmovi, 'video/').then(g => g.length ? tabs($('#fTabs'), g, films)
 load(FOLDERS.slike, 'image/').then(g => g.length ? tabs($('#sTabs'), g, f => { pics = f; shown = PAGE; drawPics(); }) : noPics('Hanine slike uskoro će visjeti na ovoj špagi.'))
   .catch(() => noPics('Slike se nisu učitale. Osvježi stranicu i probaj opet.'));
 
+/* ---------- LAJKOVI I PORUKE ---------- */
+const likes = {}, LIKED = 'lajk-';
+const liked = id => { try { return localStorage.getItem(LIKED + id) === '1'; } catch { return !!likes['_' + id]; } };
+const post = d => fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json()).then(j => { if (!j.ok) throw j; return j; });
+function paint(id) {
+  document.querySelectorAll('.like').forEach(b => { if (b.dataset.id !== id) return; const on = liked(id), n = likes[id] || 0;
+    b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = n; b.setAttribute('aria-label', `Sviđa mi se, ${n}`); });
+}
+function likeBtn(f) { // srce s brojem
+  if (!ENDPOINT) return '';
+  const b = el('button', { type: 'button', className: 'like' }); b.dataset.id = f.id;
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg><span></span>';
+  b.onclick = e => {
+    const on = !liked(f.id), was = likes[f.id] || 0, set = v => { likes['_' + f.id] = v; try { v ? localStorage.setItem(LIKED + f.id, '1') : localStorage.removeItem(LIKED + f.id); } catch {} };
+    set(on); likes[f.id] = Math.max(0, was + (on ? 1 : -1)); paint(f.id);
+    if (on) { jump(b.firstElementChild, '-45%'); tone(hz(19)); tone(hz(24), ac.currentTime + .1); if (!b.closest('dialog')) confetti(e.clientX || 0, e.clientY || 0, 12); }
+    post({ a: on ? 'lajk' : 'odlajk', id: f.id, naziv: f.name }).then(j => { likes[f.id] = j.n; paint(f.id); }).catch(() => { set(!on); likes[f.id] = was; paint(f.id); });
+  };
+  queueMicrotask(() => paint(f.id)); return b;
+}
+if (ENDPOINT) {
+  $('#poruke').hidden = false;
+  fetch(ENDPOINT).then(r => r.json()).then(j => {
+    Object.assign(likes, j.lajkovi); Object.keys(j.lajkovi).forEach(paint);
+    $('#notes').replaceChildren(...(j.poruke.length ? j.poruke : [{ ime: '', tekst: 'Budi prvi i napiši Hani poruku!' }]).map((p, i) => {
+      const n = el('div', { className: 'note' }, p.tekst); n.style.setProperty('--r', [-1.5, 1.2, -.8, 1.6][i % 4] + 'deg'); if (p.ime) n.append(el('b', { textContent: p.ime })); return n; }));
+  }).catch(() => {});
+  $('#pForm').onsubmit = e => {
+    e.preventDefault(); const f = e.target, b = f.querySelector('.btn'), s = $('#pStat'), d = Object.fromEntries(new FormData(f));
+    b.disabled = true; s.hidden = false; s.textContent = 'Šaljem...';
+    post({ a: 'poruka', ...d }).then(() => { f.reset(); s.textContent = 'Poslano! Poruka će se pojaviti kad je roditelji pročitaju.'; const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top); })
+      .catch(() => s.textContent = 'Poruka nije poslana. Probaj opet malo kasnije.').finally(() => b.disabled = false);
+  };
+}
+
 /* ---------- UVEĆANI PRIKAZ ---------- */
 const dlg = $('#dlg'); let cur = null;
 function show() {
@@ -494,7 +573,7 @@ function show() {
     const m = f.videoMediaMetadata, fr = el('iframe', { src: `https://drive.google.com/file/d/${f.id}/preview`, title: n, allow: 'autoplay; fullscreen' });
     $('#dBody').replaceChildren(el('div', { className: 'vid' + (m && m.height > m.width ? ' tall' : '') }, fr));
   } else $('#dBody').replaceChildren(Object.assign(pic(f, 1600), { alt: n, loading: 'eager' }));
-  $('#dCap').textContent = n; $('#prev').hidden = $('#next').hidden = files.length < 2;
+  $('#dCap').textContent = n; $('#dLike').replaceChildren(likeBtn(f)); $('#prev').hidden = $('#next').hidden = files.length < 2;
 }
 function open(files, i, kind, e) { if (kind === 'video') hush(true); if (e.detail) confetti(e.clientX, e.clientY); tone(hz(16)); tone(hz(24), ac.currentTime + .1); cur = { files, i, kind }; show(); dlg.showModal(); }
 const go = d => { cur.i = (cur.i + d + cur.files.length) % cur.files.length; show(); };
