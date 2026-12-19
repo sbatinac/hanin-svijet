@@ -8,6 +8,7 @@
  *    Izvrši kao: Ja. Pristup ima: Svi.
  * 4. Kopiraj URL koji završava na /exec.
  */
+const MAIL = ''; // <-- ovdje između navodnika upiši mail roditelja na koji stižu poruke (prazno = račun na kojem je skripta)
 const NASLOV = 'Hanin svijet: lajkovi i poruke';
 const MAX_PORUKA_NA_SAT = 30;
 
@@ -112,5 +113,5 @@ function tablica_() {
 function redovi_(l) { const n = l.getLastRow(); return n < 2 ? [] : l.getRange(2, 1, n - 1, l.getLastColumn()).getValues(); }
 // bez upravljačkih znakova i formula
 function tekst_(x, max) { return String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().replace(/^[=+\-@']+/, '').slice(0, max).trim(); }
-function mail_() { return Session.getEffectiveUser().getEmail(); }
+function mail_() { return MAIL || Session.getEffectiveUser().getEmail(); }
 function json_(x) { return ContentService.createTextOutput(typeof x === 'string' ? x : JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON); }
