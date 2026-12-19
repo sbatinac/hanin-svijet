@@ -143,6 +143,10 @@ h1 button{all:unset;cursor:pointer;display:inline-block;touch-action:manipulatio
 .like svg{width:26px;height:26px;fill:#fff;stroke:#C2185B;stroke-width:2.4}
 .like[aria-pressed=true] svg{fill:#E0234E;stroke:#A0103A}
 #fLike{text-align:center;margin-top:14px}
+.like em{font-style:normal}
+.like:hover{background:var(--sun)}
+.like.big{min-height:60px;padding:0 26px;font-size:1.35rem;gap:12px}.like.big svg{width:36px;height:36px}
+.lk{display:flex;justify-content:center;margin-top:14px;position:relative}
 .tk{display:flex;flex-direction:column;align-items:center;gap:10px}.tk .ticket{width:100%;flex:1}
 
 /* Slike na špagi */
@@ -502,7 +506,7 @@ function films(files) {
   const st = $('#stage'), f = files[0];
   const b = el('button', { className: 'scr', onclick: e => open(files, 0, 'video', e) }, cover(f, 1280)); b.setAttribute('aria-label', 'Pusti film: ' + nice(f.name));
   st.innerHTML = CUR + `<svg class="play" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="${Y}" stroke="${I}" stroke-width="7"/><path d="M40 30l32 20-32 20z" fill="${I}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/></svg>`;
-  st.prepend(b); st.classList.toggle('tall', upright(f)); $('#fTitle').textContent = nice(f.name); $('#fTitle').hidden = false; $('#fLike').replaceChildren(likeBtn(f));
+  st.prepend(b); st.classList.toggle('tall', upright(f)); $('#fTitle').textContent = nice(f.name); $('#fTitle').hidden = false; $('#fLike').replaceChildren(likeBtn(f, true));
   $('#tickets').replaceChildren(...files.slice(1).map((f, i) => el('div', { className: 'tk' }, el('button', { className: 'ticket' + (upright(f) ? ' tall' : ''), onclick: e => open(files, i + 1, 'video', e) }, el('span', { className: 'im' }, cover(f, 640)), el('span', { textContent: nice(f.name) })), likeBtn(f))));
 }
 function noFilms(a, b) { $('#stage').innerHTML = `<div class="soon"><b>${a}</b><span>${b}</span></div>` + CUR; }
@@ -514,7 +518,7 @@ function drawPics() {
   $('#line').replaceChildren(...pics.slice(0, shown).map((f, i) => {
     const n = nice(f.name), auto = /^(img|dsc|pxl|image|photo|whatsapp|screenshot|snimka)?[\s\d\-_.()a-f]*$/i.test(n) || /^(img|pxl|whatsapp|screenshot)/i.test(n);
     const b = el('button', { className: 'paper', onclick: e => open(pics, i, 'image', e) }, pic(f, 600)); b.setAttribute('aria-label', auto ? `Povećaj sliku ${i + 1}` : 'Povećaj sliku: ' + n);
-    if (!auto) b.append(el('span', { textContent: n })); return peg(b, i);
+    if (!auto) b.append(el('span', { textContent: n })); const h = peg(b, i); h.append(el('div', { className: 'lk' }, likeBtn(f))); return h;
   }));
   $('#sMore').hidden = shown >= pics.length;
 }
@@ -538,10 +542,10 @@ function paint(id) {
   document.querySelectorAll('.like').forEach(b => { if (b.dataset.id !== id) return; const on = liked(id), n = likes[id] || 0;
     b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = n; b.setAttribute('aria-label', `Sviđa mi se, ${n}`); });
 }
-function likeBtn(f) { // srce s brojem
+function likeBtn(f, big) { // srce s brojem
   if (!ENDPOINT) return '';
-  const b = el('button', { type: 'button', className: 'like' }); b.dataset.id = f.id;
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg><span></span>';
+  const b = el('button', { type: 'button', className: 'like' + (big ? ' big' : '') }); b.dataset.id = f.id;
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>' + (big ? '<em>Sviđa mi se</em>' : '') + '<span></span>';
   b.onclick = e => {
     const on = !liked(f.id), was = likes[f.id] || 0, set = v => { likes['_' + f.id] = v; try { v ? localStorage.setItem(LIKED + f.id, '1') : localStorage.removeItem(LIKED + f.id); } catch {} };
     set(on); likes[f.id] = Math.max(0, was + (on ? 1 : -1)); paint(f.id);
