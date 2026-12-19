@@ -97,6 +97,11 @@ nav .home{margin-right:auto;padding:0;width:46px;justify-content:center}
 .title{position:absolute;z-index:8;top:calc(var(--val) - 22px);left:50%;transform:translate(-50%,-320px)}
 .open .title{transform:translate(-50%,0);transition:transform 1.2s cubic-bezier(.25,1.5,.45,1) 1.5s}
 .title .sign{animation:tilt 4.5s ease-in-out infinite alternate;transform-origin:50% -110px;padding:.1em .42em .2em;font-size:clamp(2.7rem,min(8.2vw,10.5svh),6.6rem);border-radius:.22em}
+#total{all:unset;position:absolute;top:56%;right:-.42em;width:1.16em;cursor:pointer;-webkit-text-stroke:0;filter:drop-shadow(0 4px 5px rgba(60,0,10,.45));touch-action:manipulation}
+#total svg{display:block;width:100%;fill:#E0234E;stroke:#FFF3D6;stroke-width:1.5;stroke-linejoin:round}
+#total span{position:absolute;inset:0 0 14%;display:grid;place-items:center;color:#fff;font:700 .36em/1 var(--puff);font-variant-numeric:tabular-nums}
+#total.long span{font-size:.27em}
+#total:focus-visible{outline:4px solid #fff;border-radius:12px}
 @keyframes tilt{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg)}}
 h1{font:700 1em/1.1 var(--puff);display:flex;column-gap:.28em;white-space:nowrap}
 h1 .w{display:inline-flex}
@@ -245,7 +250,7 @@ dialog :focus-visible{outline-color:#fff}
   <button class="curtain cl" aria-label="Otvori ili zatvori zavjese"></button>
   <button class="curtain cr" tabindex="-1" aria-hidden="true"></button>
   <div class="valance"></div>
-  <div class="title"><div class="sign carve"><h1 id="title" aria-label="Hanin svijet"></h1></div></div>
+  <div class="title"><div class="sign carve"><h1 id="title" aria-label="Hanin svijet"></h1><button id="total" hidden><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.500C5 15 2 11.500 2 7.500a5 5 0 0 1 10-1.500 5 5 0 0 1 10 1.500c0 4-3 7.500-10 13z"/></svg><span></span></button></div></div>
   <div class="btns"><a class="btn" href="#filmovi">Gledaj filmove</a><a class="btn p" href="#slike">Pogledaj slike</a></div>
 </header>
 
@@ -542,22 +547,28 @@ function paint(id) {
   document.querySelectorAll('.like').forEach(b => { if (b.dataset.id !== id) return; const on = liked(id), n = likes[id] || 0;
     b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = n; b.setAttribute('aria-label', `Sviđa mi se, ${n}`); });
 }
+function total() { // zbroj svih srca, na ploči
+  const n = Object.entries(likes).reduce((s, [k, v]) => k[0] === '_' ? s : s + v, 0), b = $('#total'), s = b.lastElementChild, old = s.textContent;
+  s.textContent = n > 9999 ? Math.floor(n / 1000) + 'k' : n; b.hidden = false; b.classList.toggle('long', n > 999); b.setAttribute('aria-label', `Ukupno srca: ${n}`);
+  if (old && +old < n) jump(b, '-18%');
+}
+$('#total').onclick = e => { jump($('#total'), '-25%'); tone(hz(16)); tone(hz(19), ac.currentTime + .09); tone(hz(24), ac.currentTime + .18); confetti(e.clientX, e.clientY, 20); };
 function likeBtn(f, big) { // srce s brojem
   if (!ENDPOINT) return '';
   const b = el('button', { type: 'button', className: 'like' + (big ? ' big' : '') }); b.dataset.id = f.id;
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>' + (big ? '<em>Sviđa mi se</em>' : '') + '<span></span>';
   b.onclick = e => {
     const on = !liked(f.id), was = likes[f.id] || 0, set = v => { likes['_' + f.id] = v; try { v ? localStorage.setItem(LIKED + f.id, '1') : localStorage.removeItem(LIKED + f.id); } catch {} };
-    set(on); likes[f.id] = Math.max(0, was + (on ? 1 : -1)); paint(f.id);
+    set(on); likes[f.id] = Math.max(0, was + (on ? 1 : -1)); paint(f.id); total();
     if (on) { jump(b.firstElementChild, '-45%'); tone(hz(19)); tone(hz(24), ac.currentTime + .1); if (!b.closest('dialog')) confetti(e.clientX || 0, e.clientY || 0, 12); }
-    post({ a: on ? 'lajk' : 'odlajk', id: f.id, naziv: f.name }).then(j => { likes[f.id] = j.n; paint(f.id); }).catch(() => { set(!on); likes[f.id] = was; paint(f.id); });
+    post({ a: on ? 'lajk' : 'odlajk', id: f.id, naziv: f.name }).then(j => { likes[f.id] = j.n; paint(f.id); total(); }).catch(() => { set(!on); likes[f.id] = was; paint(f.id); total(); });
   };
   queueMicrotask(() => paint(f.id)); return b;
 }
 if (ENDPOINT) {
   $('#poruke').hidden = false;
   fetch(ENDPOINT).then(r => r.json()).then(j => {
-    Object.assign(likes, j.lajkovi); Object.keys(j.lajkovi).forEach(paint);
+    Object.assign(likes, j.lajkovi); Object.keys(j.lajkovi).forEach(paint); total();
     $('#notes').replaceChildren(...(j.poruke.length ? j.poruke : [{ ime: '', tekst: 'Budi prvi i napiši Hani poruku!' }]).map((p, i) => {
       const n = el('div', { className: 'note' }, p.tekst); n.style.setProperty('--r', [-1.5, 1.2, -.8, 1.6][i % 4] + 'deg'); if (p.ime) n.append(el('b', { textContent: p.ime })); return n; }));
   }).catch(() => {});
