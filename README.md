@@ -7,6 +7,7 @@ Crtići i slike koje stvara Hana. Stranica: https://sbatinac.github.io/hanin-svi
 2. Osvježi stranicu. Najnovije je uvijek prvo.
 
 - Naziv datoteke je naslov na stranici: `Mačka i oblak.mp4` postaje "Mačka i oblak".
+- Naslovna slika filma uzima se iz sredine filma. Ako želiš drugu, stavi sliku istog naziva uz film (`Kolaci.jpg` uz `Kolaci.mp4`).
 - Podmape postaju kartice na stranici (npr. mapa `Životinje` u mapi `Slike`).
 - Novi film Google obrađuje neko vrijeme prije nego se može pustiti.
 
