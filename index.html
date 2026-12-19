@@ -174,8 +174,17 @@ div.paper{cursor:default}
 [hidden]{display:none!important}
 
 /* Poruke */
-#poruke{background:var(--rose);padding-bottom:100px}
-.guest{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:40px;align-items:start}
+#poruke{overflow:auto;overscroll-behavior:contain;padding:56px 16px 30px;color:var(--ink);background:rgba(70,8,14,.82)}
+#poruke .box{position:relative;width:min(940px,100%);margin:auto;background:var(--rose);border-radius:24px;padding:74px 28px 34px;box-shadow:inset 0 0 0 5px var(--gold),0 20px 50px rgba(30,0,5,.5)}
+#poruke .box>.sign{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.14em .5em .24em;font-size:clamp(1.7rem,6vw,3rem)}
+#poruke .box>.sign::before,#poruke .box>.sign::after{height:70px}
+#poruke .x{top:12px;right:12px}
+#poruke :focus-visible{outline-color:var(--ink)}
+#poruke[open]{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-40px)}}
+#msg{gap:7px}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.guest{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
 #pForm{background:#fff;padding:22px;border-radius:18px;box-shadow:0 10px 22px rgba(90,20,40,.22);display:grid;gap:12px}
 #pForm label{display:grid;gap:5px}
 #pForm input,#pForm textarea{font:inherit;color:inherit;width:100%;padding:12px 14px;border:2px solid #C98A4B;border-radius:12px;background:#FFFAEE}
@@ -183,11 +192,11 @@ div.paper{cursor:default}
 #pForm small{font-size:.94rem;line-height:1.4}
 #pForm .btn{justify-content:center}
 .hp{position:absolute;left:-9999px}
-#notes{columns:2 220px;column-gap:20px}
+#notes{columns:2 190px;column-gap:20px}
 .note{break-inside:avoid;margin-bottom:20px;padding:18px 18px 14px;background:var(--butter);box-shadow:0 6px 12px rgba(90,20,40,.2);transform:rotate(var(--r));overflow-wrap:anywhere}
 .note:nth-child(3n+2){background:#fff}.note:nth-child(3n){background:#FFDDEB}
 .note b{display:block;margin-top:8px;font-family:var(--puff);color:#A3124D}
-@media(max-width:760px){.guest{grid-template-columns:1fr}}
+@media(max-width:760px){.guest{grid-template-columns:1fr}#poruke .box{padding:56px 14px 20px}#poruke .x{width:44px;height:44px;top:-20px;right:-4px}}
 
 footer{position:relative;background:linear-gradient(rgba(50,0,6,.5),transparent 40%),var(--velvet);color:var(--cream);text-align:center;padding:74px 20px 60px}
 footer::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:linear-gradient(#F3CF6B,#A97718 6px,transparent 6px),var(--fringe)}
@@ -213,7 +222,7 @@ dialog :focus-visible{outline-color:#fff}
   .hero{--u:min(.8svh,1.46vw);--side:20px;--val:74px;--floor:118px}
   nav a,nav button{padding:0 12px;font-size:.95rem;min-height:44px}
   nav .home{width:44px}
-  #music span{display:none}
+  #music span,#msg span{display:none}
   .title{top:calc(var(--val) - 12px)}.title .sign{font-size:min(12.2vw,4rem)}
   .bubble{padding:11px 16px;left:calc(50% - 8*var(--u));right:auto;max-width:43vw;bottom:calc(var(--floor) + 50*var(--u))}
   #hana{--x:-27!important}#retriver{--x:-5!important;--w:24!important}#jorksirac{--x:16.5!important;--w:13!important}
@@ -234,6 +243,7 @@ dialog :focus-visible{outline-color:#fff}
 <nav aria-label="Izbornik"><div class="wrap">
   <a class="home" href="#vrh" aria-label="Na početak"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8M6 10v10h12V10"/></svg></a>
   <a href="#filmovi">Filmovi</a><a href="#slike">Slike</a>
+  <button id="msg" hidden aria-label="Poruke za Hanu"><svg viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.500 7l8.500 6.500L20.500 7"/></svg><span>Poruke</span></button>
   <button id="music" aria-pressed="false" aria-label="Uključi glazbu"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="off" d="M3 3l18 18"/></svg><span>Glazba</span></button>
 </div></nav>
 
@@ -275,10 +285,14 @@ dialog :focus-visible{outline-color:#fff}
   </div>
 </section>
 
-<section id="poruke" hidden>
-  <div class="wrap">
-    <div class="head"><div class="sign carve"><h2>Poruke za Hanu</h2></div></div>
-    <div class="guest">
+</main>
+
+<footer><p>Sve crtiće i slike stvorila je Hana.</p><div class="foot"><button class="btn p" id="msg2" hidden>Napiši Hani poruku</button><a class="btn" id="again" href="#vrh">Natrag u kazalište</a></div></footer>
+
+<dialog id="poruke" aria-labelledby="pTitle"><div class="box">
+  <div class="sign carve"><h2 id="pTitle">Poruke za Hanu</h2></div>
+  <button class="rnd x" id="pClose" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="guest">
       <form id="pForm">
         <label>Tvoje ime<input name="ime" maxlength="30" required autocomplete="off"></label>
         <label>Poruka<textarea name="tekst" maxlength="240" required></textarea></label>
@@ -289,11 +303,7 @@ dialog :focus-visible{outline-color:#fff}
       </form>
       <div id="notes"></div>
     </div>
-  </div>
-</section>
-</main>
-
-<footer><p>Sve crtiće i slike stvorila je Hana.</p><a class="btn" id="again" href="#vrh">Natrag u kazalište</a></footer>
+</div></dialog>
 
 <dialog id="dlg" aria-label="Uvećani prikaz"><div class="in">
   <div id="dBody" style="display:contents"></div>
@@ -566,7 +576,9 @@ function likeBtn(f, big) { // srce s brojem
   queueMicrotask(() => paint(f.id)); return b;
 }
 if (ENDPOINT) {
-  $('#poruke').hidden = false;
+  const pd = $('#poruke'), openMsg = () => pd.showModal();
+  $('#msg').hidden = $('#msg2').hidden = false; $('#msg').onclick = $('#msg2').onclick = openMsg;
+  $('#pClose').onclick = () => pd.close(); pd.addEventListener('click', e => { if (e.target === pd) pd.close(); });
   fetch(ENDPOINT).then(r => r.json()).then(j => {
     Object.assign(likes, j.lajkovi); Object.keys(j.lajkovi).forEach(paint); total();
     $('#notes').replaceChildren(...(j.poruke.length ? j.poruke : [{ ime: '', tekst: 'Budi prvi i napiši Hani poruku!' }]).map((p, i) => {
