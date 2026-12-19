@@ -10,6 +10,9 @@ Crtići i slike koje stvara Hana. Stranica: https://sbatinac.github.io/hanin-svi
 - Podmape postaju kartice na stranici (npr. mapa `Životinje` u mapi `Slike`).
 - Novi film Google obrađuje neko vrijeme prije nego se može pustiti.
 
+## Lutke na pozornici
+Slike lutaka su u mapi `img/`. Ako zamijeniš datoteku istim nazivom i omjerom (prozirna pozadina), mijenja se i na pozornici.
+
 ## Postavke
 U `index.html`, dio `POSTAVKE`:
 - `FOLDERS`: ID-jevi dviju Drive mapa (dio poveznice iza `/folders/`). Mape moraju biti dijeljene kao **Svi koji imaju vezu, Čitatelj**.
