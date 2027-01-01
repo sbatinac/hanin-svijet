@@ -323,7 +323,12 @@ const FOLDERS = {
   slike:   '1ZJmmhD-B-MLZ5PD9zX6GsjiJzJ70W5Zx'  // mapa Slike
 };
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx2JiX4-uhXK0WxlAzgQlE07o2s-8dCVEcEPtqOnKTOwjUdJ4d6T8ZHC2fiiZlDRPlV/exec'; // Apps Script web-aplikacija za lajkove i poruke (završava na /exec)
-const PAGE = 24; // slika po učitavanju
+const PAGE = 24;
+// slike spremljene na stranici (mapa slike/), uz one s Drivea; najnovije na vrh
+const LOCAL = [
+  { id: 'lokalno-hana-crtez', src: 'slike/hana-crtez.jpg', name: 'Hana', createdTime: '2027-01-01T10:31:01Z' },
+  { id: 'lokalno-bozicno-drvce', src: 'slike/bozicno-drvce.jpg', name: 'Božićno drvce', createdTime: '2027-01-01T10:31:00Z' }
+].map(f => ({ mimeType: 'image/jpeg', ...f })); // slika po učitavanju
 
 const $ = s => document.querySelector(s);
 const STILL = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -473,7 +478,7 @@ function tabs(box, groups, show) {
   });
   show(groups[0].files);
 }
-const pic = (f, w) => { const i = el('img', { src: thumb(f.id, w), alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); i.onerror = () => i.style.visibility = 'hidden'; i.onload = () => i.closest('.stage,.ticket')?.classList.toggle('tall', i.naturalHeight > i.naturalWidth); return i; };
+const pic = (f, w) => { const i = el('img', { src: f.src || thumb(f.id, w), alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); i.onerror = () => i.style.visibility = 'hidden'; i.onload = () => i.closest('.stage,.ticket')?.classList.toggle('tall', i.naturalHeight > i.naturalWidth); return i; };
 
 /* NASLOVNA SLIKA FILMA
    1. slika istog naziva u istoj mapi (npr. "Kolaci.jpg" uz "Kolaci.mp4"), ako postoji
@@ -546,7 +551,7 @@ function noPics(msg) {
 
 load(FOLDERS.filmovi, 'video/').then(g => g.length ? tabs($('#fTabs'), g, films) : noFilms('Uskoro prva projekcija!', 'Hanini crtići stižu na ovo platno.'))
   .catch(() => noFilms('Filmovi se nisu učitali', 'Osvježi stranicu i probaj opet.'));
-load(FOLDERS.slike, 'image/').then(g => g.length ? tabs($('#sTabs'), g, f => { pics = f; shown = PAGE; drawPics(); }) : noPics('Hanine slike uskoro će visjeti na ovoj špagi.'))
+load(FOLDERS.slike, 'image/').catch(() => []).then(g => { const all = LOCAL.concat(g[0]?.files || []).sort((a, b) => b.createdTime.localeCompare(a.createdTime)); return all.length ? [{ name: 'Sve', files: all }, ...g.slice(1)] : []; }).then(g => g.length ? tabs($('#sTabs'), g, f => { pics = f; shown = PAGE; drawPics(); }) : noPics('Hanine slike uskoro će visjeti na ovoj špagi.'))
   .catch(() => noPics('Slike se nisu učitale. Osvježi stranicu i probaj opet.'));
 
 /* ---------- LAJKOVI I PORUKE ---------- */
