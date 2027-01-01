@@ -326,6 +326,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx2JiX4-uhXK0WxlAzgQlE
 const PAGE = 24;
 // slike spremljene na stranici (mapa slike/), uz one s Drivea; najnovije na vrh
 const LOCAL = [
+  { id: 'lokalno-dobri-dinosaur', src: 'slike/dobri-dinosaur.jpg', name: 'Dobri dinosaur', createdTime: '2027-01-01T11:20:00Z' },
   { id: 'lokalno-hana-crtez', src: 'slike/hana-crtez.jpg', name: 'Hana', createdTime: '2027-01-01T10:31:01Z' },
   { id: 'lokalno-bozicno-drvce', src: 'slike/bozicno-drvce.jpg', name: 'Božićno drvce', createdTime: '2027-01-01T10:31:00Z' }
 ].map(f => ({ mimeType: 'image/jpeg', ...f })); // slika po učitavanju
